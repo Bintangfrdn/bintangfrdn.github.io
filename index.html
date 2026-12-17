@@ -29,6 +29,57 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.min.css">
 
+    <!-- GSAP reveal motion (adapted from the reference portfolio) -->
+    <style>
+      /* Content stays visible if JavaScript or the animation CDN is unavailable. */
+      .motion-ready .reveal-text,
+      .motion-ready .reveal-image {
+        will-change: transform, opacity;
+      }
+      .motion-ready .reveal-image {
+        overflow: hidden;
+      }
+      .motion-ready .reveal-image img {
+        display: block;
+        transform-origin: center center;
+      }
+      /* Cinematic medium motion: clipped image reveals with restrained depth. */
+      .motion-ready .cinema-image {
+        will-change: clip-path, transform, opacity;
+      }
+      .motion-ready .cinema-image img {
+        display: block;
+        transform-origin: center center;
+      }
+      .motion-ready .cinema-copy {
+        will-change: transform, opacity;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .motion-ready .cinema-image,
+        .motion-ready .cinema-image img,
+        .motion-ready .cinema-copy {
+          animation: none !important;
+          transition: none !important;
+          transform: none !important;
+          clip-path: none !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .motion-ready .reveal-text,
+        .motion-ready .reveal-image,
+        .motion-ready .reveal-image img {
+          animation: none !important;
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+      }
+    </style>
+
+
     <!-- Modernizr JS for IE8 support of HTML5 elements and media queries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.js"></script>
 
@@ -64,7 +115,9 @@
 	</div>
 	
  	
-</div>	<div id="canvas-overlay"></div>
+</div>	
+
+<div id="canvas-overlay"></div>
 	<div class="boxed-page">
 		<nav id="navbar-header" class="navbar navbar-expand-lg">
     <div class="container">
@@ -126,11 +179,15 @@
             </ul>
         </div>
     </div>
-</nav>		<div class="hero">
+</nav>		
+
+
+
+<div class="hero">
   <div class="container">
 	<div class="row d-flex align-items-center">
 		<div class="col-lg-6 hero-left">
-		    <h1 class="display-4 mb-5" style="font-size: 45px">I Love <s style="font-size: 30px">You</s> <br>To Capture Your Moments! <br><p  style="font-size: 18px">Life is Beautiful, Make it Last Forever</p></h1>
+		    <h1 class="display-4 mb-5" style="font-size: 45px;">I Love <s style="font-size: 30px">You</s> <br>To Capture Your Moments! <br><p  style="font-size: 18px; padding-top: 10px;">⋆˚࿔ 私のページへようこそ 𝜗𝜚˚⋆</p></h1>
 		    <div class="mb-2">
 				<a class="btn btn-primary btn-shadow btn-lg"
 				   href="javascript:void(0)"
@@ -160,32 +217,10 @@
 				</script>
 				<a>&nbsp;</a>
 				<a class="btn btn-primary btn-shadow btn-lg" href="https://wa.me/+6285176760357" target="_blank" role="button">Contact me</a> <a>&nbsp;&nbsp;</a> <a href="https://www.instagram.com/_bintangfrdn/" target="_blank"><img class="filter-red" src="img/ig.svg" alt="" width="22" height="22"></a>
-
-
+				
 		    </div>
-		   
-		    <!-- <ul class="hero-info list-unstyled d-flex text-center mb-0">
-		    	<li class="border-right">
-		    		<span class="lnr lnr-rocket"></span>
-		    		<h5>
-		    			Fast Delivery
-		    		</h5>
-		    	</li>
-		    	<li class="border-right">
-		    		<span class="lnr lnr-leaf"></span>
-		    		<h5>
-		    			Fresh Food
-		    		</h5>
-		    	</li>
-		    	<li class="">
-		    		<span class="lnr lnr-bubble"></span>
-		    		<h5>
-		    			24/7 Support
-		    		</h5>
-		    	</li>
-		    </ul> ---->
-
 	    </div>
+		
 	    <div class="col-lg-6 hero-right">
 	    	<div class="owl-carousel owl-theme hero-carousel">
 			    <div class="item">
@@ -222,14 +257,17 @@
 	    </div>
 	</div>
   </div>
-</div>		<!-- Welcome Section -->
+</div>
+
+		<!-- Welcome Section -->
 <section id="gtco-welcome" class="bg-white section-padding">
     <div class="container">
         <div class="section-content">
             <div class="row">
+			
                 <div class="col-sm-5 img-bg d-flex shadow align-items-center justify-content-center justify-content-md-end img-2" style="background-image: url(img/th-1.webp);">
-                    
                 </div>
+				
                 <div class="col-sm-7 py-5 pl-md-0 pl-4">
                     <div class="heading-section pl-lg-5 ml-md-5">
                          <span class="subheading">
@@ -240,7 +278,7 @@
                         </h2>
                     </div>
                     <div class="pl-lg-5 ml-md-5">
-                        <!-- <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p> -->
+                        <p class="text-justify">Every moment has its own story, and every story leaves something behind. Some memories bring a smile, some remind us of how things once were, and others make us grateful for the paths we've crossed. Perhaps the real beauty of a moment is not just in experiencing it, but in remembering how it made us feel.</p>
                         <h3 class="mt-5"></h3>
                         <div class="row">
                             <div class="col-4">
@@ -264,7 +302,7 @@
                         </div>
                     </div>
                     <div class="pl-lg-5 ml-md-5">
-                        <!-- <p>On her way she met a copy. The copy warned the Little Blind Text, that where it came from it would have been rewritten a thousand times and everything that was left from its origin would be the word "and" and the Little Blind Text should turn around and return to its own, safe country. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</p> -->
+                        <p class="text-justify"><br>Some things don't need a particular reason to be appreciated. They simply exist, quietly making an impression in ways that are difficult to describe. And perhaps that's enough. <i>Not everything meaningful needs a name, an explanation, or even to be noticed by anyone else.</i></p>
                         <h3 class="mt-5"></h3>
                         <div class="row">
                             <div class="col-4">
@@ -292,16 +330,95 @@
         </div>
     </div>
 </section>
+
+
+
+<section>
+    <div class="container">
+        <div class="section-content">
+				
+				<div style="text-align: center;">
+					<span class="subheading">
+						一枚一枚の写真に、物語がある
+					</span>
+					<h2>
+					  There is a Story in Every Frame
+					</h2>
+				</div>
+		
+            <div class="row">
+			
+                <div class="col-sm-6">
+                    <div>
+                        <h3 class="mt-5"></h3>
+                        <div class="row">
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-1.webp" />
+                                    <h6></h6>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-2.webp" />
+                                    <h6></h6>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-3.webp"/>
+                                    <h6></h6>
+                                </a>
+                            </div>
+                        </div>
+                    </div>				
+                </div>
+				
+                <div class="col-sm-6">
+                    <div>
+                        <h3 class="mt-5"></h3>
+                        <div class="row">
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-4.webp" />
+                                    <h6></h6>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-5.webp" />
+                                    <h6></h6>
+                                </a>
+                            </div>
+                            <div class="col-4">
+                                <a class="thumb-menu">
+                                    <img class="img-fluid img-cover" src="img/tb-6.webp"/>
+                                    <h6></h6>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+				
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
 <!-- End of Welcome Section -->		<!-- Special Dishes Section -->
-<!-- <section id="gtco-special-dishes" class="bg-grey section-padding">
+<section id="gtco-special-dishes" class="bg-grey section-padding">
     <div class="container">
         <div class="section-content">
             <div class="heading-section text-center">
                 <span class="subheading">
-                    Specialties
+                    一瞬の中に、永遠が宿る
                 </span>
                 <h2>
-                    Special Dishes
+                    Eternity lives within a moment
                 </h2>
             </div>
             <div class="row mt-5">
@@ -335,189 +452,8 @@
         </div>
     </div>
 </section>
-<!-- End of Special Dishes Section -->		<!-- Menu Section -->
-<!-- <section id="gtco-menu" class="section-padding">
-    <div class="container">
-        <div class="section-content">
-            <div class="row mb-5">
-                <div class="col-md-12">
-                    <div class="heading-section text-center">
-                        <span class="subheading">
-                            Specialties
-                        </span>
-                        <h2>
-                            Our Menu
-                        </h2>
-                    </div>  
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 menu-wrap">
-                    <div class="heading-menu">
-                        <h3 class="text-center mb-5">Breakfast</h3>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 menu-wrap">
-                    <div class="heading-menu">
-                        <h3 class="text-center mb-5">Breakfast</h3>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 menu-wrap">
-                    <div class="heading-menu">
-                        <h3 class="text-center mb-5">Breakfast</h3>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                    <div class="menus d-flex align-items-center">
-                        <div class="menu-img rounded-circle">
-                            <img class="img-fluid" src="img/breakfast-1.jpg" alt="">
-                        </div>
-                        <div class="text-wrap">
-                            <div class="row align-items-start">
-                                <div class="col-8">
-                                    <h4>Egg Sandwich</h4>
-                                </div>
-                                <div class="col-4">
-                                    <h4 class="text-muted menu-price">$30</h4>
-                                </div>
-                            </div>
-                            <p>Meat Ball, Mie</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>  -->
-<!-- End of menu Section -->		<!-- Testimonial Section-->
+<!-- End of Special Dishes Section -->
+<!-- Testimonial Section-->
 <section id="gtco-testimonial" class="overlay bg-fixed section-padding" style="background-image: url(img/testi-bg.webp);">
     <div class="container">
         <div class="section-content">
@@ -575,189 +511,7 @@
     </div>
 </section>
 
-<!-- End of Testimonial Section-->		<!-- Team Section -->
-<!-- <section id="gtco-team" class="bg-white section-padding">
-    <div class="container">
-        <div class="section-content">
-            <div class="heading-section text-center">
-                <span class="subheading">
-                    Specialties
-                </span>
-                <h2>
-                    Our Team
-                </h2>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="team-card mb-5">
-                        <img class="img-fluid" src="img/chef-1.jpg" alt="">
-                        <div class="team-desc">
-                            <h4 class="mb-0">Aaron Patel</h4>
-                            <p class="mb-1">CEO</p>
-                            <ul class="list-inline mb-0 team-social-links">
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-google-plus-g"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-card mb-5">
-                        <img class="img-fluid" src="img/chef-2.jpg" alt="">
-                        <div class="team-desc">
-                            <h4 class="mb-0">Daniel Tebas</h4>
-                            <p class="mb-1">Chef</p>
-                            <ul class="list-inline mb-0 team-social-links">
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-google-plus-g"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="team-card mb-5">
-                        <img class="img-fluid" src="img/chef-3.jpg" alt="">
-                        <div class="team-desc">
-                            <h4 class="mb-0">Jon Snow</h4>
-                            <p class="mb-1">Chef</p>
-                            <ul class="list-inline mb-0 team-social-links">
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-facebook-f"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-twitter"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-instagram"></i>
-                                    </a>
-                                </li>
-                                <li class="list-inline-item">
-                                    <a href="#">
-                                        <i class="fab fa-google-plus-g"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- End of Team Section -->		<!-- Reservation Section -->
-<!-- <section id="gtco-reservation" class="bg-fixed bg-white section-padding overlay" style="background-image: url(img/reservation-bg.jpg);">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-5">
-                <div class="section-content bg-white p-5 shadow">
-                    <div class="heading-section text-center">
-                        <span class="subheading">
-                            Reservation
-                        </span>
-                        <h2>
-                            Book Now
-                        </h2>
-                    </div>
-                    <form method="post" name="contact-us" action="">
-                        <div class="row">
-                            <div class="col-md-12 form-group">
-                                <input type="text" class="form-control" id="name" name="name" placeholder="Name">
-                            </div>
-                            <div class="col-md-12 form-group">
-                                <input type="text" class="form-control" id="email" name="email" placeholder="Email">
-                            </div>
-                            <div class="col-md-12 form-group">
-                                <input type="number" class="form-control" id="phoneNumber" name="phoneNumber" placeholder="Phone">
-                            </div>
-                            <div class="col-md-6 form-group">
-                                <div class="input-group date" id="datetimepicker4" data-target-input="nearest">
-                                    <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker4" placeholder="Date" />
-                                    <div class="input-group-append" data-target="#datetimepicker4" data-toggle="datetimepicker">
-                                        <div class="input-group-text">
-                                            <span class="lnr lnr-calendar-full"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-6 form-group">
-                                <div class="input-group date" id="datetimepicker3" data-target-input="nearest">
-                                    <input type="text" class="form-control datetimepicker-input" data-target="#datetimepicker3" placeholder="Time" />
-                                    <div class="input-group-append" data-target="#datetimepicker3" data-toggle="datetimepicker">
-                                        <div class="input-group-text">
-                                            <span class="lnr lnr-clock"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-md-12 form-group">
-                                <select class="form-control" id="selectPerson">
-                                    <option></option>
-                                    <option>1</option>
-                                    <option>2</option>
-                                    <option>3</option>
-                                    <option>4</option>
-                                    <option>5</option>
-                                </select>
-                            </div>
-                 
-                            <div class="col-md-12 form-group">
-                                <textarea class="form-control" id="message" name="message" rows="6" placeholder="Your Message ..."></textarea>
-                            </div>
-                            <div class="col-md-12 text-center">
-                                <button class="btn btn-primary btn-shadow btn-lg" type="submit" name="submit">Send Message</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-        
-    </div>
-</section>
-<!-- End of Reservation Section -->		
+<!-- End of Testimonial Section-->
 
 <footer class="mastfoot pb-5 bg-white section-padding pb-0">
     <div class="inner container">
@@ -780,42 +534,15 @@
          		</div>
          		
          	</div>
-         <!--	<div class="col-lg-4">
-         		<div class="footer-widget px-lg-5 px-0">
-         			<h4>Open Hours</h4>
-	         		<ul class="list-unstyled open-hours">
-		                <li class="d-flex justify-content-between"><span>Monday</span><span>9:00 - 24:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Tuesday</span><span>9:00 - 24:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Wednesday</span><span>9:00 - 24:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Thursday</span><span>9:00 - 24:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Friday</span><span>9:00 - 02:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Saturday</span><span>9:00 - 02:00</span></li>
-		                <li class="d-flex justify-content-between"><span>Sunday</span><span> Closed</span></li>
-		              </ul>
-         		</div>
-         		
-         	</div> -->
-
-         <!--	<div class="col-lg-4">
-         		<div class="footer-widget pl-lg-5 pl-0">
-         			<h4>Newsletter</h4>
-	         		<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
-	         		<form id="newsletter">
-						<div class="form-group">
-							<input type="email" class="form-control" id="emailNewsletter" aria-describedby="emailNewsletter" placeholder="Enter email">
-						</div>
-						<button type="submit" class="btn btn-primary w-100">Submit</button>
-					</form>
-         		</div>
-         		
-         	</div> -->
+			
          	<div class="col-md-12 d-flex align-items-center">
          		<p class="mx-auto text-center mb-0">Copyright 2024. All Right Reserved.</p>
          	</div>
             
         </div>
     </div>
-</footer>	</div>
+</footer>	
+</div>
 </div>
 	<!-- External JS -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
@@ -830,5 +557,162 @@
 
 	<!-- Main JS -->
 	<script src="js/app.min.js "></script>
+
+  <!-- GSAP + ScrollTrigger: cinematic, medium-intensity reveal motion -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    (function () {
+      function initRevealMotion() {
+        if (!window.gsap || !window.ScrollTrigger) return;
+
+        var reduceMotion = window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+        document.documentElement.classList.add('motion-ready');
+
+        // Editorial copy: restrained upward movement with a deliberate stagger.
+        var textTargets = gsap.utils.toArray(
+          '#gtco-welcome .heading-section, #gtco-welcome .pl-lg-5, ' +
+          '#gtco-special-dishes .heading-section, #gtco-special-dishes .dishes-text, ' +
+          '#gtco-testimonial .heading-section, #gtco-testimonial .testi-item, ' +
+          'footer .footer-widget, footer .col-md-12'
+        );
+
+        textTargets.forEach(function (element) {
+          element.classList.add('cinema-copy');
+          gsap.fromTo(element,
+            { autoAlpha: 0, y: 26 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.95,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top 86%',
+                once: true
+              }
+            }
+          );
+        });
+
+        // Hero copy arrives in sequence on initial page load.
+        var heroCopy = gsap.utils.toArray('.hero-left h1, .hero-left .mb-2');
+        if (heroCopy.length) {
+          heroCopy.forEach(function (element) {
+            element.classList.add('cinema-copy');
+          });
+          gsap.fromTo(heroCopy,
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 1.05,
+              stagger: 0.2,
+              ease: 'power3.out',
+              delay: 0.18,
+              clearProps: 'transform,opacity,visibility'
+            }
+          );
+        }
+
+        // Hero carousel: cinematic top-to-bottom reveal and gentle image settle.
+        var heroImages = gsap.utils.toArray('.hero-carousel .item img');
+        heroImages.forEach(function (image, index) {
+          gsap.fromTo(image,
+            { clipPath: 'inset(0 0 100% 0)', scale: 1.09, autoAlpha: 0.75 },
+            {
+              clipPath: 'inset(0 0 0% 0)',
+              scale: 1,
+              autoAlpha: 1,
+              duration: 1.25,
+              delay: 0.28 + Math.min(index, 3) * 0.1,
+              ease: 'power3.inOut',
+              clearProps: 'clipPath,transform,opacity,visibility'
+            }
+          );
+        });
+
+        // Supporting photography: reveal from a clean crop, then settle subtly.
+        var photoTargets = gsap.utils.toArray(
+          '#gtco-welcome .img-bg, #gtco-welcome .thumb-menu img, ' +
+          '#gtco-special-dishes .row > div > img'
+        );
+
+        photoTargets.forEach(function (element, index) {
+          element.classList.add('cinema-image');
+          var image = element.tagName === 'IMG' ? element : null;
+
+          gsap.fromTo(element,
+            { clipPath: 'inset(0 0 100% 0)', autoAlpha: 0.7 },
+            {
+              clipPath: 'inset(0 0 0% 0)',
+              autoAlpha: 1,
+              duration: 1.15,
+              ease: 'power3.inOut',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top 80%',
+                once: true
+              },
+              onComplete: function () {
+                gsap.set(element, { clearProps: 'clipPath,opacity,visibility' });
+              }
+            }
+          );
+
+          if (image) {
+            gsap.fromTo(image,
+              { scale: 1.08 },
+              {
+                scale: 1,
+                duration: 1.35,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: element,
+                  start: 'top 70%',
+                  once: true
+                },
+                onComplete: function () {
+                  gsap.set(image, { clearProps: 'transform' });
+                }
+              }
+            );
+          }
+        });
+
+        // A very small scroll-linked drift adds depth without moving the layout.
+        var depthImages = gsap.utils.toArray(
+          '#gtco-welcome .img-bg, #gtco-special-dishes .row > div > img'
+        );
+        depthImages.forEach(function (element) {
+          gsap.to(element, {
+            y: -12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7
+            }
+          });
+        });
+
+        window.addEventListener('load', function () {
+          ScrollTrigger.refresh();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRevealMotion);
+      } else {
+        initRevealMotion();
+      }
+    })();
+  </script>
+
 </body>
 </html>
