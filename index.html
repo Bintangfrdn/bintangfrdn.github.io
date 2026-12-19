@@ -739,37 +739,22 @@
 
 
   <script>
+
 (function () {
     const preloader = document.getElementById("preloader");
-
     if (!preloader) return;
 
-    let isHidden = false;
-
-    function hidePreloader() {
-        if (isHidden) return;
-        isHidden = true;
-
+    setTimeout(function () {
         preloader.classList.add("loaded");
 
         setTimeout(function () {
             preloader.remove();
         }, 800);
-    }
 
-    // Tunggu seluruh halaman selesai dimuat
-    if (document.readyState === "complete") {
-        setTimeout(hidePreloader, 500);
-    } else {
-        window.addEventListener("load", function () {
-            setTimeout(hidePreloader, 500);
-        }, { once: true });
-    }
-
-    // Pengaman: jangan sampai loading selamanya
-    setTimeout(hidePreloader, 1500);
+    }, 1000);
 
 })();
+
   </script>
 
 
